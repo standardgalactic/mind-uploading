@@ -1,5 +1,9 @@
 # Why You Won’t Survive Your Digital Upload: The Hidden Science of Identity
 
+[Consciousness Transfer and the Impossibility of Uploading](https://standardgalactic.github.io/mind-uploading/mind-uploading.pdf) – *Essay*
+
+* [Why Your Digital Clone is not You](https://standardgalactic.github.io/mind-uploading/) – *Audio Overview*
+
 ## 1. The Allure of the Silicon Ghost
 
 The dream is as old as myth but now dressed in the chrome of the near future: escaping the "meat suit." Silicon Valley luminaries and transhumanist philosophers suggest that our mortality is essentially an engineering problem. If the self is simply a complex pattern of information—a "file" stored in the biological hardware of the brain—then we should be able to scan that pattern and upload it to a more durable substrate. In this view, copying the brain’s neural architecture is synonymous with living forever.
