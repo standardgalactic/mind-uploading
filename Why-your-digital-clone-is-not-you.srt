@@ -1,6 +1,6 @@
 1
 00:00:00,290 --> 00:00:01,510
-(Transcribed by TurboScribe. Go Unlimited to remove this message.) Welcome back to the Deep Dive.
+Welcome back to the Deep Dive.
 
 2
 00:00:01,810 --> 00:00:04,810
