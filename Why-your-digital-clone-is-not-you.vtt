@@ -1,0 +1,3673 @@
+WEBVTT
+
+1
+00:00:00.290 --> 00:00:01.510
+(Transcribed by TurboScribe. Go Unlimited to remove this message.) Welcome back to the Deep Dive.
+
+2
+00:00:01.810 --> 00:00:04.810
+I'm your host, and I'm really excited to
+
+3
+00:00:04.810 --> 00:00:05.650
+get into things today.
+
+4
+00:00:05.770 --> 00:00:06.810
+And I'm your resident expert.
+
+5
+00:00:06.990 --> 00:00:09.310
+And yeah, we have a seriously mind-bending
+
+6
+00:00:09.310 --> 00:00:10.310
+paper to go through.
+
+7
+00:00:10.470 --> 00:00:11.070
+We really do.
+
+8
+00:00:11.590 --> 00:00:13.470
+But before we get into the heavy stuff,
+
+9
+00:00:13.810 --> 00:00:15.430
+I want you to imagine something.
+
+10
+00:00:15.610 --> 00:00:17.550
+Just for a moment, picture that you are
+
+11
+00:00:17.550 --> 00:00:21.830
+lying back in this sleek, brilliantly lit medical
+
+12
+00:00:21.830 --> 00:00:22.130
+room.
+
+13
+00:00:22.310 --> 00:00:23.770
+Somewhere in Silicon Valley, probably.
+
+14
+00:00:23.970 --> 00:00:24.610
+Oh, absolutely.
+
+15
+00:00:24.710 --> 00:00:25.910
+The heart of Silicon Valley.
+
+16
+00:00:25.910 --> 00:00:28.590
+You're resting on this contoured bed that feels
+
+17
+00:00:28.590 --> 00:00:29.510
+more like a cradle.
+
+18
+00:00:30.270 --> 00:00:32.290
+And right above you is a machine that
+
+19
+00:00:32.290 --> 00:00:33.850
+looks like it belongs on the bridge of
+
+20
+00:00:33.850 --> 00:00:34.550
+a starship.
+
+21
+00:00:34.610 --> 00:00:36.990
+Like something out of a 23rd century sci
+
+22
+00:00:36.990 --> 00:00:37.530
+-fi movie.
+
+23
+00:00:37.690 --> 00:00:37.910
+Right.
+
+24
+00:00:38.130 --> 00:00:40.850
+It's a scanner, but it represents something way
+
+25
+00:00:40.850 --> 00:00:42.930
+beyond just like, you know, a simple medical
+
+26
+00:00:42.930 --> 00:00:43.390
+device.
+
+27
+00:00:43.510 --> 00:00:43.650
+Yeah.
+
+28
+00:00:43.710 --> 00:00:47.330
+It's basically the pinnacle of human technological ambition.
+
+29
+00:00:47.450 --> 00:00:48.330
+The Holy Grail.
+
+30
+00:00:48.510 --> 00:00:48.910
+Exactly.
+
+31
+00:00:48.910 --> 00:00:51.670
+The promise of this humming-going machine is
+
+32
+00:00:51.670 --> 00:00:54.930
+something that, like, emperors and kings throughout history
+
+33
+00:00:54.930 --> 00:00:56.850
+would have traded their entire empires for.
+
+34
+00:00:57.070 --> 00:00:58.910
+It is the promise of literal immortality.
+
+35
+00:00:59.630 --> 00:01:00.470
+Which is quite the hook.
+
+36
+00:01:00.790 --> 00:01:01.050
+Right.
+
+37
+00:01:01.490 --> 00:01:03.730
+So the engineers in the room, the ones
+
+38
+00:01:03.730 --> 00:01:06.030
+checking the cooling systems and the servers, they
+
+39
+00:01:06.030 --> 00:01:07.510
+tell you that in just a few moments,
+
+40
+00:01:07.730 --> 00:01:09.770
+this device is going to map your brain.
+
+41
+00:01:09.870 --> 00:01:11.710
+And not just a standard MRI, either.
+
+42
+00:01:11.710 --> 00:01:12.010
+No.
+
+43
+00:01:12.330 --> 00:01:13.150
+Way beyond that.
+
+44
+00:01:13.630 --> 00:01:15.850
+I mean, it is going to perfectly, flawlessly
+
+45
+00:01:15.850 --> 00:01:18.630
+map every single physical and chemical state in
+
+46
+00:01:18.630 --> 00:01:19.050
+your head.
+
+47
+00:01:19.230 --> 00:01:19.430
+Yeah.
+
+48
+00:01:19.570 --> 00:01:20.330
+Every neuron.
+
+49
+00:01:20.910 --> 00:01:22.510
+Every microscopic synapse.
+
+50
+00:01:22.630 --> 00:01:23.750
+Every little ion channel.
+
+51
+00:01:23.970 --> 00:01:24.970
+Every single one.
+
+52
+00:01:25.150 --> 00:01:26.730
+It's going to capture every memory of your
+
+53
+00:01:26.730 --> 00:01:29.130
+childhood, your weird little quirks, your sense of
+
+54
+00:01:29.130 --> 00:01:30.170
+humor, all of it.
+
+55
+00:01:30.450 --> 00:01:32.050
+And then it's going to take all that
+
+56
+00:01:32.050 --> 00:01:35.350
+incomprehensibly vast data and upload it into an
+
+57
+00:01:35.350 --> 00:01:36.910
+indestructible silicon computer.
+
+58
+00:01:37.050 --> 00:01:38.490
+So you can live forever in a digital
+
+59
+00:01:38.490 --> 00:01:38.930
+paradise.
+
+60
+00:01:38.930 --> 00:01:39.450
+Yeah.
+
+61
+00:01:39.830 --> 00:01:42.110
+Or inhabit a synthetic body that never ages.
+
+62
+00:01:42.630 --> 00:01:43.570
+So you close your eyes.
+
+63
+00:01:43.750 --> 00:01:44.550
+The machine hums.
+
+64
+00:01:44.950 --> 00:01:45.830
+The scan finishes.
+
+65
+00:01:46.210 --> 00:01:46.370
+Yeah.
+
+66
+00:01:46.450 --> 00:01:48.910
+And then your biological body just peacefully passes
+
+67
+00:01:48.910 --> 00:01:49.250
+away.
+
+68
+00:01:49.630 --> 00:01:50.830
+The monitor flatlines.
+
+69
+00:01:50.970 --> 00:01:52.010
+You are physically gone.
+
+70
+00:01:52.110 --> 00:01:53.510
+The biological you, at least.
+
+71
+00:01:53.550 --> 00:01:53.710
+Right.
+
+72
+00:01:53.770 --> 00:01:54.650
+The biological you.
+
+73
+00:01:54.770 --> 00:01:54.890
+Yeah.
+
+74
+00:01:55.130 --> 00:01:56.870
+But over on the server rack, a digital
+
+75
+00:01:56.870 --> 00:01:57.810
+mind boots up.
+
+76
+00:01:57.910 --> 00:01:59.490
+It opens its digital eyes, has all your
+
+77
+00:01:59.490 --> 00:01:59.830
+memories.
+
+78
+00:02:00.190 --> 00:02:01.730
+It looks at its digital hands and says,
+
+79
+00:02:01.850 --> 00:02:02.810
+wow, the upload worked.
+
+80
+00:02:02.870 --> 00:02:03.550
+I feel amazing.
+
+81
+00:02:03.910 --> 00:02:06.570
+Which brings us to the million-dollar question.
+
+82
+00:02:06.570 --> 00:02:07.229
+Exactly.
+
+83
+00:02:07.729 --> 00:02:09.310
+Here is the question we are asking you
+
+84
+00:02:09.310 --> 00:02:09.590
+today.
+
+85
+00:02:10.310 --> 00:02:10.990
+Did you survive?
+
+86
+00:02:11.810 --> 00:02:13.350
+I mean, are you the one looking out
+
+87
+00:02:13.350 --> 00:02:15.170
+of those digital eyes, feeling amazing?
+
+88
+00:02:15.610 --> 00:02:18.210
+Or did you just die on that bed,
+
+89
+00:02:18.310 --> 00:02:20.610
+experience the void, and simply create a really,
+
+90
+00:02:20.810 --> 00:02:22.470
+really convincing imposter?
+
+91
+00:02:22.910 --> 00:02:26.370
+It is, honestly, the ultimate existential question of
+
+92
+00:02:26.370 --> 00:02:26.850
+our era.
+
+93
+00:02:27.110 --> 00:02:29.190
+And I think we need to establish right
+
+94
+00:02:29.190 --> 00:02:32.210
+away that this isn't just fun, speculative sci
+
+95
+00:02:32.210 --> 00:02:32.750
+-fi anymore.
+
+96
+00:02:32.870 --> 00:02:33.050
+No.
+
+97
+00:02:33.130 --> 00:02:34.410
+It's a literal business plan.
+
+98
+00:02:34.410 --> 00:02:34.870
+Exactly.
+
+99
+00:02:35.050 --> 00:02:37.870
+This exact scenario is the stated goal of
+
+100
+00:02:37.870 --> 00:02:39.930
+some of the most well-funded tech companies
+
+101
+00:02:39.930 --> 00:02:42.250
+and transhumanist groups out there right now.
+
+102
+00:02:42.330 --> 00:02:42.570
+Okay.
+
+103
+00:02:42.710 --> 00:02:43.730
+Let's unpack this.
+
+104
+00:02:44.150 --> 00:02:46.230
+Because I'll admit, as someone who reads a
+
+105
+00:02:46.230 --> 00:02:47.990
+lot of tech news, I've always found that
+
+106
+00:02:47.990 --> 00:02:49.450
+vision super seductive.
+
+107
+00:02:49.710 --> 00:02:50.570
+I want to live forever.
+
+108
+00:02:50.690 --> 00:02:51.230
+Who wouldn't?
+
+109
+00:02:51.350 --> 00:02:53.010
+Oh, it's a very appealing idea.
+
+110
+00:02:53.170 --> 00:02:53.390
+Right.
+
+111
+00:02:53.570 --> 00:02:54.790
+I mean, if my brain is just a
+
+112
+00:02:54.790 --> 00:02:56.690
+meat computer, why should we be able to
+
+113
+00:02:56.690 --> 00:02:57.590
+back up the hard drive?
+
+114
+00:02:57.970 --> 00:03:00.350
+But that seductive dream is exactly why we
+
+115
+00:03:00.350 --> 00:03:02.050
+are looking at today's source material.
+
+116
+00:03:02.050 --> 00:03:04.270
+Yeah, the paper by the Flickstein Independent Researcher.
+
+117
+00:03:04.990 --> 00:03:05.650
+That's the one.
+
+118
+00:03:06.130 --> 00:03:09.970
+It is a highly provocative, incredibly dense paper.
+
+119
+00:03:10.670 --> 00:03:14.550
+It uses philosophy, physics, advanced math to basically
+
+120
+00:03:14.550 --> 00:03:18.050
+prove that consciousness uploading is completely incoherent.
+
+121
+00:03:18.730 --> 00:03:21.650
+It fundamentally argues that copying is never transferring.
+
+122
+00:03:21.990 --> 00:03:22.310
+Right.
+
+123
+00:03:22.810 --> 00:03:24.250
+So I need you to guide us through
+
+124
+00:03:24.250 --> 00:03:27.290
+these dense thought experiments and ground it in
+
+125
+00:03:27.290 --> 00:03:27.730
+the physics.
+
+126
+00:03:27.990 --> 00:03:29.750
+Because, honestly, a part of me wants the
+
+127
+00:03:29.750 --> 00:03:31.170
+Silicon Valley dream to be real.
+
+128
+00:03:31.170 --> 00:03:33.330
+Well, I hate to be the bearer of
+
+129
+00:03:33.330 --> 00:03:34.850
+bad news, but I am happy to play
+
+130
+00:03:34.850 --> 00:03:35.510
+that role today.
+
+131
+00:03:35.710 --> 00:03:37.870
+Because the Flickstein paper is remarkable.
+
+132
+00:03:38.330 --> 00:03:40.510
+It attacks the very foundation of the uploading
+
+133
+00:03:40.510 --> 00:03:40.910
+premise.
+
+134
+00:03:41.050 --> 00:03:42.130
+So where do we even start?
+
+135
+00:03:42.550 --> 00:03:43.870
+We have to start by figuring out what
+
+136
+00:03:43.870 --> 00:03:45.070
+a mind actually is.
+
+137
+00:03:45.170 --> 00:03:47.510
+Because right now there are two totally competing
+
+138
+00:03:47.510 --> 00:03:48.690
+definitions finding it out.
+
+139
+00:03:48.770 --> 00:03:51.290
+It's basically the map versus the territory.
+
+140
+00:03:51.490 --> 00:03:51.610
+Okay.
+
+141
+00:03:51.670 --> 00:03:52.370
+Let's start with a map.
+
+142
+00:03:52.650 --> 00:03:55.030
+The mainstream tech view, which is called functionalism,
+
+143
+00:03:55.110 --> 00:03:55.970
+or the pattern view.
+
+144
+00:03:56.130 --> 00:03:56.370
+Right.
+
+145
+00:03:56.470 --> 00:03:57.170
+The pattern view.
+
+146
+00:03:57.170 --> 00:03:59.710
+Functionalism basically argues that a mind is defined
+
+147
+00:03:59.710 --> 00:04:01.530
+purely by its information processing.
+
+148
+00:04:02.150 --> 00:04:03.490
+Think of it like a retro video game.
+
+149
+00:04:03.810 --> 00:04:05.530
+If I have a classic game cartridge from
+
+150
+00:04:05.530 --> 00:04:08.330
+the 90s, the actual game isn't the plastic
+
+151
+00:04:08.330 --> 00:04:09.250
+or the circuit board.
+
+152
+00:04:09.650 --> 00:04:10.470
+It's the code.
+
+153
+00:04:10.690 --> 00:04:11.070
+Exactly.
+
+154
+00:04:11.210 --> 00:04:12.210
+It's the logical structure.
+
+155
+00:04:12.370 --> 00:04:13.850
+If I take that exact code and run
+
+156
+00:04:13.850 --> 00:04:15.810
+an emulator on my phone, it's the same
+
+157
+00:04:15.810 --> 00:04:16.110
+game.
+
+158
+00:04:16.490 --> 00:04:18.290
+The physical medium just doesn't matter.
+
+159
+00:04:18.510 --> 00:04:19.570
+Substrate independence.
+
+160
+00:04:19.810 --> 00:04:20.010
+Right.
+
+161
+00:04:20.110 --> 00:04:21.150
+That's the big buzz word.
+
+162
+00:04:21.430 --> 00:04:23.270
+They say your mind works the same way.
+
+163
+00:04:23.270 --> 00:04:26.030
+If a system takes in sensory inputs, processes
+
+164
+00:04:26.030 --> 00:04:28.330
+the data, and gives the same outputs, it's
+
+165
+00:04:28.330 --> 00:04:28.930
+a mind.
+
+166
+00:04:29.530 --> 00:04:31.830
+And if the pattern matches yours perfectly, it
+
+167
+00:04:31.830 --> 00:04:32.610
+is your mind.
+
+168
+00:04:32.710 --> 00:04:36.130
+Whether it's running on wet biological neurons or
+
+169
+00:04:36.130 --> 00:04:37.310
+silicon chips.
+
+170
+00:04:37.450 --> 00:04:37.570
+Yeah.
+
+171
+00:04:37.630 --> 00:04:38.610
+The hardware doesn't matter.
+
+172
+00:04:38.790 --> 00:04:39.530
+Only the software.
+
+173
+00:04:39.670 --> 00:04:40.770
+So that's the tech view.
+
+174
+00:04:41.330 --> 00:04:43.290
+But the paper has a completely different take,
+
+175
+00:04:43.390 --> 00:04:43.590
+right?
+
+176
+00:04:43.650 --> 00:04:44.710
+The continuity theorist.
+
+177
+00:04:44.770 --> 00:04:44.970
+Yeah.
+
+178
+00:04:45.070 --> 00:04:46.750
+The continuity or process view.
+
+179
+00:04:47.130 --> 00:04:49.510
+This view says your identity is absolutely not
+
+180
+00:04:49.510 --> 00:04:50.350
+a static pattern.
+
+181
+00:04:50.530 --> 00:04:51.510
+It's not a zip file.
+
+182
+00:04:51.510 --> 00:04:54.250
+Identity is an uninterrupted physical process.
+
+183
+00:04:54.430 --> 00:04:55.810
+So this is where the map versus territory
+
+184
+00:04:55.810 --> 00:04:56.710
+thing comes in.
+
+185
+00:04:56.930 --> 00:04:57.230
+Exactly.
+
+186
+00:04:57.510 --> 00:04:58.690
+Think about a map of Chicago.
+
+187
+00:04:59.190 --> 00:05:00.750
+You could build the most detailed map in
+
+188
+00:05:00.750 --> 00:05:02.010
+the world, spare no expense.
+
+189
+00:05:02.210 --> 00:05:05.290
+Every street, every pothole, every blade of grass
+
+190
+00:05:05.290 --> 00:05:06.730
+in Millennium Park is mapped perfectly.
+
+191
+00:05:07.230 --> 00:05:07.850
+End of the millimeter.
+
+192
+00:05:08.290 --> 00:05:08.590
+Right.
+
+193
+00:05:08.770 --> 00:05:10.890
+But no matter how perfect that map is,
+
+194
+00:05:11.190 --> 00:05:12.690
+it is not the city of Chicago.
+
+195
+00:05:13.070 --> 00:05:14.790
+You can't walk down its streets.
+
+196
+00:05:14.930 --> 00:05:16.650
+You can't shelter from a storm in its
+
+197
+00:05:16.650 --> 00:05:17.070
+buildings.
+
+198
+00:05:17.070 --> 00:05:20.310
+A description of a thing is fundamentally different
+
+199
+00:05:20.310 --> 00:05:21.250
+from the thing itself.
+
+200
+00:05:21.770 --> 00:05:21.890
+Okay.
+
+201
+00:05:22.030 --> 00:05:23.570
+I see the logic, but let me push
+
+202
+00:05:23.570 --> 00:05:24.510
+back a bit.
+
+203
+00:05:25.110 --> 00:05:26.370
+A city is made of concrete.
+
+204
+00:05:27.970 --> 00:05:29.730
+Obviously a paper map isn't concrete.
+
+205
+00:05:30.150 --> 00:05:32.870
+But a mind is just thoughts and calculations,
+
+206
+00:05:33.110 --> 00:05:33.230
+right?
+
+207
+00:05:33.310 --> 00:05:34.730
+That's what the functionalists would say, yeah.
+
+208
+00:05:34.890 --> 00:05:37.390
+So if my brain is just processing information,
+
+209
+00:05:37.930 --> 00:05:40.170
+isn't the map of that information the exact
+
+210
+00:05:40.170 --> 00:05:41.430
+same thing as the processing?
+
+211
+00:05:41.730 --> 00:05:43.590
+Like data is just data.
+
+212
+00:05:43.890 --> 00:05:45.890
+And that is the exact trap the paper
+
+213
+00:05:45.890 --> 00:05:46.530
+talks about.
+
+214
+00:05:46.530 --> 00:05:48.310
+To break out of it, the author uses
+
+215
+00:05:48.310 --> 00:05:50.750
+this brilliant analogy, the flame analogy.
+
+216
+00:05:50.870 --> 00:05:51.610
+Oh, I love this one.
+
+217
+00:05:51.710 --> 00:05:51.870
+Yeah.
+
+218
+00:05:52.050 --> 00:05:54.310
+Imagine you're looking at a candle flame.
+
+219
+00:05:54.650 --> 00:05:56.530
+A flame is a physical process, right?
+
+220
+00:05:56.570 --> 00:05:58.130
+It's an ongoing chemical reaction.
+
+221
+00:05:58.290 --> 00:06:01.090
+Now imagine a team of physicists measures that
+
+222
+00:06:01.090 --> 00:06:01.870
+flame perfectly.
+
+223
+00:06:02.070 --> 00:06:03.990
+Like they get the exact temperature and chemical
+
+224
+00:06:03.990 --> 00:06:04.310
+makeup.
+
+225
+00:06:04.390 --> 00:06:04.690
+Everything.
+
+226
+00:06:04.910 --> 00:06:07.150
+They map the spectral output, the plasma swirls,
+
+227
+00:06:07.170 --> 00:06:07.610
+all of it.
+
+228
+00:06:07.790 --> 00:06:10.070
+They have the ultimate informational map of that
+
+229
+00:06:10.070 --> 00:06:10.370
+flame.
+
+230
+00:06:10.450 --> 00:06:10.630
+Okay.
+
+231
+00:06:10.710 --> 00:06:13.050
+So they have the perfect functionalist blueprint.
+
+232
+00:06:13.590 --> 00:06:14.010
+Precisely.
+
+233
+00:06:14.010 --> 00:06:16.690
+Now, they walk across the room to an
+
+234
+00:06:16.690 --> 00:06:17.450
+unlit candle.
+
+235
+00:06:17.910 --> 00:06:20.630
+And they use highly advanced lasers to ignite
+
+236
+00:06:20.630 --> 00:06:23.410
+a second flame that flawlessly matches the data
+
+237
+00:06:23.410 --> 00:06:24.350
+of the first one.
+
+238
+00:06:24.430 --> 00:06:25.550
+They look completely identical.
+
+239
+00:06:26.030 --> 00:06:27.950
+Side by side, indistinguishable.
+
+240
+00:06:28.490 --> 00:06:30.010
+But think about what actually happened.
+
+241
+00:06:30.410 --> 00:06:31.950
+You didn't transfer the first flame.
+
+242
+00:06:32.230 --> 00:06:33.890
+If you blow out the first candle, that
+
+243
+00:06:33.890 --> 00:06:36.250
+original physical process is just gone.
+
+244
+00:06:36.710 --> 00:06:37.450
+You killed it.
+
+245
+00:06:37.650 --> 00:06:39.450
+You just used a really impressive map to
+
+246
+00:06:39.450 --> 00:06:40.150
+start a new fire.
+
+247
+00:06:40.390 --> 00:06:40.910
+Exactly.
+
+248
+00:06:41.550 --> 00:06:43.550
+Copying the description did not move the process.
+
+249
+00:06:43.550 --> 00:06:44.870
+That makes so much sense.
+
+250
+00:06:45.010 --> 00:06:46.470
+I can't just email a fire.
+
+251
+00:06:46.770 --> 00:06:48.450
+I can only email the instructions on how
+
+252
+00:06:48.450 --> 00:06:49.690
+to build a replica of one.
+
+253
+00:06:50.270 --> 00:06:52.490
+But wait, why can't consciousness just be pure
+
+254
+00:06:52.490 --> 00:06:53.030
+information?
+
+255
+00:06:53.390 --> 00:06:56.030
+What's fascinating here is how we completely misunderstand
+
+256
+00:06:56.030 --> 00:06:58.610
+what information actually is in physics.
+
+257
+00:06:59.170 --> 00:07:01.770
+Information isn't an object floating in a void.
+
+258
+00:07:02.170 --> 00:07:02.970
+It's relational.
+
+259
+00:07:03.290 --> 00:07:03.750
+Relational.
+
+260
+00:07:03.970 --> 00:07:04.430
+How so?
+
+261
+00:07:04.690 --> 00:07:06.770
+Well, look at Shannon information, which is the
+
+262
+00:07:06.770 --> 00:07:08.630
+basis of all digital communication.
+
+263
+00:07:09.230 --> 00:07:12.230
+It's defined by probability and reducing uncertainty for
+
+264
+00:07:12.230 --> 00:07:12.670
+an observer.
+
+265
+00:07:12.670 --> 00:07:16.070
+It requires a sender, a receiver, a channel.
+
+266
+00:07:16.510 --> 00:07:18.730
+So it's about the relationship between things, not
+
+267
+00:07:18.730 --> 00:07:19.570
+the things themselves.
+
+268
+00:07:19.870 --> 00:07:20.430
+Exactly.
+
+269
+00:07:21.010 --> 00:07:24.390
+But subjective experience, like the visceral feeling of
+
+270
+00:07:24.390 --> 00:07:27.230
+a paper cut, or seeing the color red,
+
+271
+00:07:27.350 --> 00:07:28.490
+that is not relational.
+
+272
+00:07:29.350 --> 00:07:30.230
+It is intrinsic.
+
+273
+00:07:30.670 --> 00:07:32.410
+It's what philosophers call an occurrence.
+
+274
+00:07:32.930 --> 00:07:34.710
+The paper was pretty emphatic about this.
+
+275
+00:07:34.970 --> 00:07:37.850
+Like pain isn't just data about tissue damage.
+
+276
+00:07:37.930 --> 00:07:38.110
+Right.
+
+277
+00:07:38.170 --> 00:07:40.290
+It is the actual feeling of pain.
+
+278
+00:07:40.290 --> 00:07:43.750
+A thermostat has information about the temperature, and
+
+279
+00:07:43.750 --> 00:07:45.750
+it processes that data to turn on the
+
+280
+00:07:45.750 --> 00:07:46.150
+furnace.
+
+281
+00:07:46.650 --> 00:07:48.590
+But the thermostat doesn't feel warm.
+
+282
+00:07:49.090 --> 00:07:49.930
+Wow, okay, yeah.
+
+283
+00:07:50.010 --> 00:07:53.370
+Treating human consciousness like it's just relational information
+
+284
+00:07:53.370 --> 00:07:55.230
+is a massive category error.
+
+285
+00:07:55.670 --> 00:07:57.970
+You can't compress an occurrence into a zip
+
+286
+00:07:57.970 --> 00:07:58.350
+file.
+
+287
+00:07:58.610 --> 00:08:00.430
+You can only compress a description of it.
+
+288
+00:08:00.530 --> 00:08:02.510
+And copying the description just makes the second
+
+289
+00:08:02.510 --> 00:08:02.830
+occurrence.
+
+290
+00:08:02.890 --> 00:08:03.810
+It doesn't move the original.
+
+291
+00:08:03.910 --> 00:08:04.350
+Exactly.
+
+292
+00:08:04.550 --> 00:08:06.170
+Okay, that shakes the foundation of the whole
+
+293
+00:08:06.170 --> 00:08:07.050
+Silicon Valley dream.
+
+294
+00:08:07.050 --> 00:08:09.150
+If experience isn't just a file we can
+
+295
+00:08:09.150 --> 00:08:10.890
+toss on a flash drive, it has to
+
+296
+00:08:10.890 --> 00:08:12.410
+be physically tethered to something.
+
+297
+00:08:12.590 --> 00:08:13.650
+It needs a physical anchor.
+
+298
+00:08:13.830 --> 00:08:14.970
+Right, a physical anchor.
+
+299
+00:08:15.210 --> 00:08:16.930
+And the paper breaks this into two parts,
+
+300
+00:08:17.870 --> 00:08:20.270
+spatiotemporal indexicality and embodiment.
+
+301
+00:08:20.930 --> 00:08:23.430
+Let's start with indexicality, because it's a big
+
+302
+00:08:23.430 --> 00:08:25.150
+word for a pretty simple idea.
+
+303
+00:08:25.410 --> 00:08:26.070
+It really is.
+
+304
+00:08:26.230 --> 00:08:28.490
+It basically just means that first-person experience
+
+305
+00:08:28.490 --> 00:08:32.330
+is irreversibly locked to a specific here and
+
+306
+00:08:32.330 --> 00:08:33.049
+now.
+
+307
+00:08:33.530 --> 00:08:35.830
+There is no view from nowhere.
+
+308
+00:08:35.830 --> 00:08:38.070
+Yeah, like if I say the word here,
+
+309
+00:08:38.130 --> 00:08:40.429
+it means this specific recording studio.
+
+310
+00:08:40.630 --> 00:08:42.909
+But if you, the listener, say here, it
+
+311
+00:08:42.909 --> 00:08:44.870
+means your car or your kitchen.
+
+312
+00:08:45.270 --> 00:08:48.150
+The physical reality changes based on the speaker's
+
+313
+00:08:48.150 --> 00:08:48.590
+coordinates.
+
+314
+00:08:48.850 --> 00:08:51.050
+Right, and the paper argues that the feeling
+
+315
+00:08:51.050 --> 00:08:53.790
+of being you operates the exact same way.
+
+316
+00:08:53.950 --> 00:08:56.670
+It is physically tethered to the exact coordinates
+
+317
+00:08:56.670 --> 00:08:58.370
+of your biological body right now.
+
+318
+00:08:58.450 --> 00:08:59.870
+It's not just a free-floating ghost.
+
+319
+00:09:00.150 --> 00:09:00.410
+Yeah.
+
+320
+00:09:00.510 --> 00:09:01.990
+But what is it actually tethered to?
+
+321
+00:09:02.170 --> 00:09:03.990
+Because tech bros love to talk about the
+
+322
+00:09:03.990 --> 00:09:05.990
+brain like it's just a computer sitting in
+
+323
+00:09:05.990 --> 00:09:08.030
+a dark vat, completely isolated.
+
+324
+00:09:08.150 --> 00:09:10.030
+Which is completely biologically inaccurate.
+
+325
+00:09:10.210 --> 00:09:10.470
+Totally.
+
+326
+00:09:10.650 --> 00:09:12.510
+The paper dives into embodiment.
+
+327
+00:09:12.590 --> 00:09:13.710
+The brain does not act alone.
+
+328
+00:09:13.970 --> 00:09:15.730
+Like look at the endocrine system, hormones.
+
+329
+00:09:15.810 --> 00:09:16.810
+Hormones are huge.
+
+330
+00:09:16.930 --> 00:09:18.090
+They aren't just background noise.
+
+331
+00:09:18.330 --> 00:09:20.370
+They are powerful chemicals that alter your entire
+
+332
+00:09:20.370 --> 00:09:21.030
+brain state.
+
+333
+00:09:21.130 --> 00:09:23.330
+And they operate on timescales of like months
+
+334
+00:09:23.330 --> 00:09:23.870
+or years.
+
+335
+00:09:24.150 --> 00:09:26.030
+How do you take a clean snapshot of
+
+336
+00:09:26.030 --> 00:09:27.770
+a mind going through puberty or pregnancy?
+
+337
+00:09:28.270 --> 00:09:29.090
+You really can't.
+
+338
+00:09:29.110 --> 00:09:30.810
+It's a continuous analog process.
+
+339
+00:09:31.170 --> 00:09:33.110
+And it also brings up the immune system.
+
+340
+00:09:33.110 --> 00:09:33.630
+Yes.
+
+341
+00:09:34.110 --> 00:09:36.590
+The immune system communicates directly with the brain
+
+342
+00:09:36.590 --> 00:09:38.590
+using these proteins called cytokines.
+
+343
+00:09:39.130 --> 00:09:42.250
+When you're sick, your immune system literally forces
+
+344
+00:09:42.250 --> 00:09:44.410
+your brain to feel exhausted so you'll rest.
+
+345
+00:09:44.770 --> 00:09:46.590
+Have you ever tried to do complex math
+
+346
+00:09:46.590 --> 00:09:47.650
+with a severe flu?
+
+347
+00:09:47.910 --> 00:09:48.770
+It's impossible.
+
+348
+00:09:49.270 --> 00:09:50.170
+Your brain isn't broken.
+
+349
+00:09:50.310 --> 00:09:52.090
+Your body is just changing how it processes
+
+350
+00:09:52.090 --> 00:09:52.470
+things.
+
+351
+00:09:52.850 --> 00:09:55.550
+But the craziest example to me was the
+
+352
+00:09:55.550 --> 00:09:56.090
+gut brain.
+
+353
+00:09:56.230 --> 00:09:57.930
+The enteric nervous system.
+
+354
+00:09:58.050 --> 00:09:59.290
+Yeah, that part is wild.
+
+355
+00:09:59.490 --> 00:10:01.690
+We have roughly as many neurons in our
+
+356
+00:10:01.690 --> 00:10:03.450
+gut as in our spinal cord.
+
+357
+00:10:03.830 --> 00:10:06.110
+It produces what, like 90% of the
+
+358
+00:10:06.110 --> 00:10:06.930
+body's serotonin?
+
+359
+00:10:07.010 --> 00:10:08.710
+Between 90 and 95%, yeah.
+
+360
+00:10:09.170 --> 00:10:11.830
+And the vagus nerve is mostly sending signals
+
+361
+00:10:11.830 --> 00:10:13.610
+up from the gut to the brain, not
+
+362
+00:10:13.610 --> 00:10:14.410
+the other way around.
+
+363
+00:10:14.530 --> 00:10:16.910
+Your mind is distributed throughout your entire body.
+
+364
+00:10:17.250 --> 00:10:18.610
+So what does this all mean?
+
+365
+00:10:18.730 --> 00:10:21.070
+Imagine your mind running on a silicon server.
+
+366
+00:10:21.590 --> 00:10:23.430
+You have no gut-making serotonin.
+
+367
+00:10:23.510 --> 00:10:25.090
+You have no immune system releasing cytokines.
+
+368
+00:10:25.750 --> 00:10:26.630
+No heartbeat.
+
+369
+00:10:26.770 --> 00:10:29.130
+You're stripping away the entire context of the
+
+370
+00:10:29.130 --> 00:10:29.570
+organism.
+
+371
+00:10:30.010 --> 00:10:30.450
+Exactly.
+
+372
+00:10:30.450 --> 00:10:33.710
+If you replace all that messy, beautiful biology
+
+373
+00:10:33.710 --> 00:10:37.050
+with a rigid simulation, how much of you
+
+374
+00:10:37.050 --> 00:10:37.810
+is actually left?
+
+375
+00:10:38.550 --> 00:10:40.370
+The paper says you aren't transferring the mind.
+
+376
+00:10:40.570 --> 00:10:43.290
+You're basically lobotomizing it from its bodily context.
+
+377
+00:10:43.430 --> 00:10:45.350
+And that physically changes the dynamic system.
+
+378
+00:10:45.650 --> 00:10:48.090
+If the dynamics change, the continuous trajectory of
+
+379
+00:10:48.090 --> 00:10:48.850
+the mind changes.
+
+380
+00:10:49.370 --> 00:10:51.130
+You're talking about a different person now.
+
+381
+00:10:51.270 --> 00:10:53.390
+Which brings us perfectly into the thought experiments.
+
+382
+00:10:53.850 --> 00:10:55.470
+Scenario A and Scenario B.
+
+383
+00:10:55.850 --> 00:10:57.710
+This is where we look at what physically
+
+384
+00:10:57.710 --> 00:10:58.710
+happens during an upload.
+
+385
+00:10:58.710 --> 00:11:02.210
+Let's do Scenario A first, the gradual replacement.
+
+386
+00:11:02.450 --> 00:11:03.430
+Okay, set the stage.
+
+387
+00:11:03.590 --> 00:11:05.550
+So starting tomorrow, you walk into a clinic.
+
+388
+00:11:06.150 --> 00:11:09.510
+Over exactly one year, doctors replace every single
+
+389
+00:11:09.510 --> 00:11:11.490
+neuron in your head one by one with
+
+390
+00:11:11.490 --> 00:11:13.290
+a functionally identical silicon neuron.
+
+391
+00:11:13.350 --> 00:11:14.670
+And the key is you stay awake the
+
+392
+00:11:14.670 --> 00:11:15.050
+whole time.
+
+393
+00:11:15.150 --> 00:11:16.250
+Right, no anesthesia.
+
+394
+00:11:16.470 --> 00:11:19.990
+You're eating, eating lunch, talking, while nanobots slowly
+
+395
+00:11:19.990 --> 00:11:22.490
+swap out your brain over 365 days.
+
+396
+00:11:22.850 --> 00:11:24.470
+By the end of the year, your brain
+
+397
+00:11:24.470 --> 00:11:26.370
+is 100% silicon.
+
+398
+00:11:27.270 --> 00:11:28.450
+Are you still you?
+
+399
+00:11:29.150 --> 00:11:31.170
+Well, according to the continuity theorist and this
+
+400
+00:11:31.170 --> 00:11:31.990
+paper, yes.
+
+401
+00:11:32.430 --> 00:11:34.510
+You absolutely survived Scenario A.
+
+402
+00:11:34.710 --> 00:11:35.870
+Even though I'm entirely silicon?
+
+403
+00:11:36.290 --> 00:11:38.630
+Yes, because the experiential thread was never severed.
+
+404
+00:11:39.290 --> 00:11:42.630
+The material changed, but the continuous trajectory never
+
+405
+00:11:42.630 --> 00:11:43.090
+stopped.
+
+406
+00:11:43.230 --> 00:11:44.310
+It's like the ship of Theseus.
+
+407
+00:11:45.090 --> 00:11:46.930
+If you replace the planks while it's sailing,
+
+408
+00:11:47.050 --> 00:11:47.910
+it's the same ship.
+
+409
+00:11:48.090 --> 00:11:50.910
+Our biological cells die and replace themselves all
+
+410
+00:11:50.910 --> 00:11:51.430
+the time anyway.
+
+411
+00:11:51.610 --> 00:11:52.070
+Exactly.
+
+412
+00:11:52.730 --> 00:11:55.750
+Gradual replacement preserves the unbroken string of the
+
+413
+00:11:55.750 --> 00:11:56.650
+species present.
+
+414
+00:11:56.950 --> 00:11:59.090
+The river kept flowing even as the rocks
+
+415
+00:11:59.090 --> 00:12:00.590
+in the riverbed were swapped out.
+
+416
+00:12:00.870 --> 00:12:03.090
+Okay, so continuous evolution equals survival.
+
+417
+00:12:03.730 --> 00:12:06.370
+Now, Scenario B, scan and reconstruct.
+
+418
+00:12:06.930 --> 00:12:08.630
+The classic destructive upload.
+
+419
+00:12:08.970 --> 00:12:10.230
+The one from the start of the show.
+
+420
+00:12:10.310 --> 00:12:11.610
+Right, you step into the scanner.
+
+421
+00:12:12.090 --> 00:12:13.710
+It instantly maps your brain perfectly.
+
+422
+00:12:14.150 --> 00:12:16.430
+But the second it finishes, a laser instantly
+
+423
+00:12:16.430 --> 00:12:18.290
+vaporizes your biological brain.
+
+424
+00:12:18.350 --> 00:12:19.430
+So there aren't two of you.
+
+425
+00:12:19.650 --> 00:12:22.310
+Right, and across the room, a silicon brain
+
+426
+00:12:22.310 --> 00:12:23.870
+boots up with your exact data.
+
+427
+00:12:23.870 --> 00:12:26.330
+It is structurally identical to the brain from
+
+428
+00:12:26.330 --> 00:12:27.310
+the end of Scenario A.
+
+429
+00:12:27.970 --> 00:12:29.550
+But what happened to the biological you?
+
+430
+00:12:29.810 --> 00:12:31.330
+In Scenario B, you died.
+
+431
+00:12:31.710 --> 00:12:33.210
+The original process stopped.
+
+432
+00:12:33.470 --> 00:12:35.550
+The laser violently terminated the trajectory.
+
+433
+00:12:35.970 --> 00:12:39.090
+And a completely new process started across the
+
+434
+00:12:39.090 --> 00:12:39.330
+room.
+
+435
+00:12:39.750 --> 00:12:40.650
+It has your memories.
+
+436
+00:12:40.830 --> 00:12:41.650
+It thinks it's you.
+
+437
+00:12:42.090 --> 00:12:44.210
+But the continuous thread was severed.
+
+438
+00:12:44.770 --> 00:12:47.790
+That break is a hard topological break in
+
+439
+00:12:47.790 --> 00:12:48.650
+the physical process.
+
+440
+00:12:48.850 --> 00:12:50.550
+You blew out the candle and lit a
+
+441
+00:12:50.550 --> 00:12:50.850
+new one.
+
+442
+00:12:50.850 --> 00:12:53.650
+But what if they don't vaporize you?
+
+443
+00:12:54.150 --> 00:12:56.070
+What if they scan you, boot up the
+
+444
+00:12:56.070 --> 00:12:57.790
+clone on the server, and you step out
+
+445
+00:12:57.790 --> 00:12:59.170
+of the scanner completely fine?
+
+446
+00:12:59.490 --> 00:13:00.630
+This is called branching.
+
+447
+00:13:01.050 --> 00:13:02.590
+And branching is categorically different.
+
+448
+00:13:03.190 --> 00:13:06.690
+One process divides into two physically distinct entities.
+
+449
+00:13:07.290 --> 00:13:09.090
+Both of them will sincerely claim to be
+
+450
+00:13:09.090 --> 00:13:09.590
+the original.
+
+451
+00:13:09.770 --> 00:13:10.970
+But they can't both be right.
+
+452
+00:13:11.490 --> 00:13:14.110
+Their experiences have diverged in space and time.
+
+453
+00:13:14.230 --> 00:13:15.830
+You don't suddenly start seeing out of both
+
+454
+00:13:15.830 --> 00:13:17.570
+sets of eyes at the same time like
+
+455
+00:13:17.570 --> 00:13:18.830
+a split-screen video game.
+
+456
+00:13:18.830 --> 00:13:21.690
+Right, the indexical position, that physical reality of
+
+457
+00:13:21.690 --> 00:13:24.030
+here and now, cannot be duplicated.
+
+458
+00:13:24.190 --> 00:13:26.130
+The original you is still sitting in the
+
+459
+00:13:26.130 --> 00:13:27.950
+scanner looking at the server going, well, my
+
+460
+00:13:27.950 --> 00:13:29.430
+consciousness is still in my head.
+
+461
+00:13:29.590 --> 00:13:32.550
+Right, but this raises a massive psychological question.
+
+462
+00:13:32.830 --> 00:13:35.970
+If branching so obviously fails to preserve your
+
+463
+00:13:35.970 --> 00:13:38.990
+actual first-person identity, why is the pattern
+
+464
+00:13:38.990 --> 00:13:41.610
+view so stubbornly popular in Silicon Valley?
+
+465
+00:13:41.990 --> 00:13:44.010
+This raises an important question, and the paper
+
+466
+00:13:44.010 --> 00:13:45.390
+has a great diagnosis for it.
+
+467
+00:13:45.930 --> 00:13:49.350
+We are evolutionarily conditioned to evaluate other people
+
+468
+00:13:49.350 --> 00:13:50.310
+via their patterns.
+
+469
+00:13:50.350 --> 00:13:51.730
+Oh, because I can't feel your consciousness.
+
+470
+00:13:52.530 --> 00:13:53.970
+I only know you from how you talk
+
+471
+00:13:53.970 --> 00:13:54.390
+and act.
+
+472
+00:13:54.530 --> 00:13:54.890
+Exactly.
+
+473
+00:13:55.650 --> 00:13:58.850
+You recognize a friend's mannerisms, their humor, their
+
+474
+00:13:58.850 --> 00:13:59.270
+memories.
+
+475
+00:13:59.430 --> 00:14:00.450
+You recognize their pattern.
+
+476
+00:14:00.930 --> 00:14:03.210
+If your spouse was perfectly uploaded into an
+
+477
+00:14:03.210 --> 00:14:05.350
+android body, and it came home and cooked
+
+478
+00:14:05.350 --> 00:14:07.890
+your favorite meal and joked exactly like them.
+
+479
+00:14:07.930 --> 00:14:09.990
+To me in the third person, that android
+
+480
+00:14:09.990 --> 00:14:10.930
+is my spouse.
+
+481
+00:14:11.130 --> 00:14:13.430
+Because it functions exactly like them.
+
+482
+00:14:13.750 --> 00:14:16.270
+We conflate third-person recognition with first-person
+
+483
+00:14:16.270 --> 00:14:16.730
+survival.
+
+484
+00:14:16.730 --> 00:14:18.930
+To your friends, your upload is you.
+
+485
+00:14:19.290 --> 00:14:21.570
+But to you, inside your original body, you
+
+486
+00:14:21.570 --> 00:14:22.050
+are dead.
+
+487
+00:14:22.150 --> 00:14:23.110
+It's incredibly tragic.
+
+488
+00:14:23.710 --> 00:14:25.870
+You endure the scan to live forever with
+
+489
+00:14:25.870 --> 00:14:28.490
+your family, the machine vaporizes you, and you
+
+490
+00:14:28.490 --> 00:14:30.990
+experience the void, and a clone walks out
+
+491
+00:14:30.990 --> 00:14:32.490
+and lives a happy life with your kids.
+
+492
+00:14:33.130 --> 00:14:35.210
+Everyone wins, except the actual you.
+
+493
+00:14:35.410 --> 00:14:36.790
+It is deeply grim.
+
+494
+00:14:37.230 --> 00:14:38.570
+But the author goes even further.
+
+495
+00:14:39.270 --> 00:14:41.650
+We move from philosophy into the hard physics
+
+496
+00:14:41.650 --> 00:14:42.950
+of measurement and chaos.
+
+497
+00:14:43.190 --> 00:14:45.410
+Even if we ignore the philosophy, can we
+
+498
+00:14:45.410 --> 00:14:47.050
+actually execute the scan?
+
+499
+00:14:47.550 --> 00:14:50.010
+The paper says the universe actively fights against
+
+500
+00:14:50.010 --> 00:14:50.350
+us.
+
+501
+00:14:51.170 --> 00:14:52.770
+Let's talk about the measurement problem.
+
+502
+00:14:53.630 --> 00:14:56.230
+Taking a snapshot of a dynamic system inherently
+
+503
+00:14:56.230 --> 00:14:56.870
+disrupts it.
+
+504
+00:14:56.990 --> 00:14:59.430
+Because consciousness isn't a still image.
+
+505
+00:14:59.710 --> 00:14:59.970
+Right.
+
+506
+00:15:00.190 --> 00:15:01.850
+The paper calls it the specious present.
+
+507
+00:15:03.030 --> 00:15:05.650
+Your experience of now isn't a frozen mathematical
+
+508
+00:15:05.650 --> 00:15:06.150
+point.
+
+509
+00:15:06.470 --> 00:15:07.570
+It's a flowing interval.
+
+510
+00:15:07.950 --> 00:15:10.710
+You're anticipating the future while holding the immediate
+
+511
+00:15:10.710 --> 00:15:11.250
+past.
+
+512
+00:15:11.370 --> 00:15:13.450
+The flowing river analogy comes back here.
+
+513
+00:15:13.450 --> 00:15:16.390
+You cannot reconstruct a flowing river from a
+
+514
+00:15:16.390 --> 00:15:17.250
+still photograph.
+
+515
+00:15:17.890 --> 00:15:19.930
+A photo captures the exact position of water
+
+516
+00:15:19.930 --> 00:15:21.950
+molecules for one nanosecond.
+
+517
+00:15:22.090 --> 00:15:23.790
+But a river isn't just static molecules.
+
+518
+00:15:24.150 --> 00:15:27.450
+It's momentum, kinetic energy, the turbulent flow.
+
+519
+00:15:27.690 --> 00:15:28.150
+Exactly.
+
+520
+00:15:28.530 --> 00:15:30.490
+Building a digital brain from a scan is
+
+521
+00:15:30.490 --> 00:15:33.930
+like building a dry concrete river bed, meticulously
+
+522
+00:15:33.930 --> 00:15:36.710
+placing individual water molecules based on a photo,
+
+523
+00:15:36.930 --> 00:15:39.350
+and hoping the water magically resumes flowing with
+
+524
+00:15:39.350 --> 00:15:40.350
+the exact same turbulence.
+
+525
+00:15:40.550 --> 00:15:42.830
+You just made a totally new hydrodynamic process
+
+526
+00:15:42.830 --> 00:15:44.630
+based on a dead frozen moment.
+
+527
+00:15:44.790 --> 00:15:44.890
+Right.
+
+528
+00:15:45.130 --> 00:15:47.010
+But the tech engineers will say, fine, we
+
+529
+00:15:47.010 --> 00:15:48.010
+won't take a still photo.
+
+530
+00:15:48.350 --> 00:15:49.950
+We have massive computing power.
+
+531
+00:15:50.050 --> 00:15:52.410
+We'll do a continuous dynamic scan over time.
+
+532
+00:15:52.570 --> 00:15:54.570
+But then we hit the difference between analog
+
+533
+00:15:54.570 --> 00:15:55.130
+and digital.
+
+534
+00:15:55.350 --> 00:15:58.230
+The brain is a continuous analog system entangled
+
+535
+00:15:58.230 --> 00:15:59.410
+with chaotic dynamics.
+
+536
+00:15:59.890 --> 00:16:00.090
+Yes.
+
+537
+00:16:00.250 --> 00:16:03.170
+And any digital simulation, no matter how powerful,
+
+538
+00:16:03.510 --> 00:16:06.110
+has to use finite digital approximations.
+
+539
+00:16:06.170 --> 00:16:07.330
+It has to round the numbers.
+
+540
+00:16:07.550 --> 00:16:10.030
+Even if it's at the trillionth decimal place.
+
+541
+00:16:10.250 --> 00:16:11.450
+I love the analogy for this.
+
+542
+00:16:11.450 --> 00:16:12.370
+Think about pi.
+
+543
+00:16:12.830 --> 00:16:14.690
+It's an infinite continuous value.
+
+544
+00:16:15.290 --> 00:16:17.850
+A supercomputer can't hold all of pi, so
+
+545
+00:16:17.850 --> 00:16:20.110
+it rounds it to 3.14, followed by
+
+546
+00:16:20.110 --> 00:16:21.270
+a billion other digits.
+
+547
+00:16:21.810 --> 00:16:24.350
+For the first few milliseconds, the digital simulation
+
+548
+00:16:24.350 --> 00:16:26.710
+matches the biological brain perfectly.
+
+549
+00:16:26.930 --> 00:16:27.970
+But the brain is chaotic.
+
+550
+00:16:28.390 --> 00:16:28.670
+Right.
+
+551
+00:16:28.890 --> 00:16:31.610
+And in a chaotic system, that microscopic rounding
+
+552
+00:16:31.610 --> 00:16:32.510
+error compounds.
+
+553
+00:16:32.750 --> 00:16:33.690
+It's the butterfly effect.
+
+554
+00:16:33.970 --> 00:16:36.490
+That tiny error multiplies millions of times a
+
+555
+00:16:36.490 --> 00:16:38.750
+second until a butterfly clap turns into a
+
+556
+00:16:38.750 --> 00:16:39.050
+hurricane.
+
+557
+00:16:39.050 --> 00:16:41.470
+Which brings in Lyapunov exponents.
+
+558
+00:16:42.050 --> 00:16:44.830
+A positive Lyapunov exponent means two systems that
+
+559
+00:16:44.830 --> 00:16:47.810
+start with almost identical states will exponentially separate
+
+560
+00:16:47.810 --> 00:16:48.370
+over time.
+
+561
+00:16:48.630 --> 00:16:50.730
+So within minutes, the digital clone is having
+
+562
+00:16:50.730 --> 00:16:53.210
+thoughts and reactions the original biological brain never
+
+563
+00:16:53.210 --> 00:16:53.790
+would have had.
+
+564
+00:16:54.010 --> 00:16:54.330
+Exactly.
+
+565
+00:16:54.850 --> 00:16:57.390
+Plus, they operate on completely different energetic principles.
+
+566
+00:16:58.130 --> 00:17:00.970
+Silicon chips using electrons are physically different from
+
+567
+00:17:00.970 --> 00:17:03.670
+biological ion channels opening in lipid membranes.
+
+568
+00:17:04.210 --> 00:17:07.030
+Assuming only the input-output matters is retreating
+
+569
+00:17:07.030 --> 00:17:08.210
+back to functionalism.
+
+570
+00:17:08.210 --> 00:17:10.650
+Which we already established is a category error.
+
+571
+00:17:10.869 --> 00:17:12.810
+Okay, so physics says we can't measure perfectly
+
+572
+00:17:12.810 --> 00:17:15.690
+and chaos says our digital copy will spiral
+
+573
+00:17:15.690 --> 00:17:16.990
+into a new person anyway.
+
+574
+00:17:17.210 --> 00:17:18.450
+But the paper goes even further.
+
+575
+00:17:18.690 --> 00:17:20.190
+It asks if this is just a tech
+
+576
+00:17:20.190 --> 00:17:23.470
+limitation or a hard mathematical impossibility.
+
+577
+00:17:23.849 --> 00:17:25.910
+Which leads us to the RSVP framework.
+
+578
+00:17:26.210 --> 00:17:27.109
+This blew my mind.
+
+579
+00:17:27.710 --> 00:17:30.290
+They built a formal mathematical model to actually
+
+580
+00:17:30.290 --> 00:17:32.150
+prove identity cannot be transferred.
+
+581
+00:17:32.490 --> 00:17:32.830
+Yes.
+
+582
+00:17:33.490 --> 00:17:36.590
+Relativistic Scalar Vector Plenum, RSVP.
+
+583
+00:17:36.590 --> 00:17:40.530
+It models consciousness as three coupled continuous mathematical
+
+584
+00:17:40.530 --> 00:17:40.790
+fields.
+
+585
+00:17:41.450 --> 00:17:42.870
+Let's break these down gently for everyone.
+
+586
+00:17:43.410 --> 00:17:46.190
+The three variables are phi, V, and S.
+
+587
+00:17:46.290 --> 00:17:47.070
+Tell us about phi.
+
+588
+00:17:47.250 --> 00:17:48.370
+Phi is the scalar field.
+
+589
+00:17:48.790 --> 00:17:51.330
+It represents the raw energetic density and potential
+
+590
+00:17:51.330 --> 00:17:52.650
+at any point in space.
+
+591
+00:17:53.110 --> 00:17:55.210
+Like the chemical potential of a hormone gradient
+
+592
+00:17:55.210 --> 00:17:56.810
+or the buzz of the gut neurons.
+
+593
+00:17:56.950 --> 00:17:57.770
+Okay, raw energy.
+
+594
+00:17:58.290 --> 00:17:59.690
+And V is the vector field.
+
+595
+00:18:00.030 --> 00:18:00.370
+Right.
+
+596
+00:18:00.690 --> 00:18:02.190
+A vector implies direction.
+
+597
+00:18:02.750 --> 00:18:04.430
+It's the flow of causal influence.
+
+598
+00:18:04.430 --> 00:18:07.290
+The actual movement of electrical signals down an
+
+599
+00:18:07.290 --> 00:18:07.750
+axon.
+
+600
+00:18:08.070 --> 00:18:09.830
+Okay, so energy and how it moves.
+
+601
+00:18:10.070 --> 00:18:10.170
+Yeah.
+
+602
+00:18:10.290 --> 00:18:12.330
+But the star of the show, the variable
+
+603
+00:18:12.330 --> 00:18:15.970
+that destroys uploading entirely, is S, the entropy
+
+604
+00:18:15.970 --> 00:18:16.310
+field.
+
+605
+00:18:16.590 --> 00:18:17.630
+S is the cornerstone.
+
+606
+00:18:17.890 --> 00:18:20.070
+In physics, entropy is tied to the arrow
+
+607
+00:18:20.070 --> 00:18:20.630
+of time.
+
+608
+00:18:21.030 --> 00:18:23.030
+It's the measure of irreversible change.
+
+609
+00:18:23.610 --> 00:18:27.350
+Because biological dynamics are irreversible, the trajectory permanently
+
+610
+00:18:27.350 --> 00:18:28.550
+encodes its own history.
+
+611
+00:18:28.830 --> 00:18:31.590
+The S field physically contains the scars and
+
+612
+00:18:31.590 --> 00:18:33.990
+changes of everything you've ever experienced since birth.
+
+613
+00:18:33.990 --> 00:18:34.410
+Exactly.
+
+614
+00:18:34.770 --> 00:18:37.230
+And the paper defines identity not as a
+
+615
+00:18:37.230 --> 00:18:39.250
+point on a graph, but as a continuous
+
+616
+00:18:39.250 --> 00:18:42.590
+flowing line, a maximal integral curve moving through
+
+617
+00:18:42.590 --> 00:18:43.770
+this RSVP space.
+
+618
+00:18:43.870 --> 00:18:46.370
+Because of the entropy field, that line permanently
+
+619
+00:18:46.370 --> 00:18:48.250
+embeds its past into its current state.
+
+620
+00:18:48.310 --> 00:18:50.270
+Which is why a perfect atom-for-atom
+
+621
+00:18:50.270 --> 00:18:52.710
+reconstruction utterly fails the math proof.
+
+622
+00:18:52.790 --> 00:18:54.330
+Right, let's say the machine builds an exact
+
+623
+00:18:54.330 --> 00:18:55.330
+atomic replica of you.
+
+624
+00:18:55.510 --> 00:18:57.130
+The functionalist says success, it matches.
+
+625
+00:18:57.350 --> 00:18:59.350
+But the RSVP math says failure.
+
+626
+00:18:59.870 --> 00:19:00.110
+Why?
+
+627
+00:19:00.390 --> 00:19:03.530
+Because the replica's entropy field starts right now.
+
+628
+00:19:03.530 --> 00:19:05.590
+It was built in a single instant.
+
+629
+00:19:05.970 --> 00:19:08.770
+It doesn't have the embedded causal history of
+
+630
+00:19:08.770 --> 00:19:09.710
+the original trajectory.
+
+631
+00:19:10.030 --> 00:19:11.350
+It didn't live the past.
+
+632
+00:19:11.490 --> 00:19:13.250
+It was just initialized to look like it
+
+633
+00:19:13.250 --> 00:19:13.450
+did.
+
+634
+00:19:13.610 --> 00:19:15.310
+In the math, a line that starts at
+
+635
+00:19:15.310 --> 00:19:18.370
+time t is categorically a completely different line
+
+636
+00:19:18.370 --> 00:19:19.950
+than one that has been flowing since time
+
+637
+00:19:19.950 --> 00:19:20.230
+zero.
+
+638
+00:19:20.410 --> 00:19:22.750
+It's an entirely new mathematical line.
+
+639
+00:19:22.850 --> 00:19:24.590
+Like a perfectly round rock at the bottom
+
+640
+00:19:24.590 --> 00:19:26.390
+of the Grand Canyon, it's been shaped by
+
+641
+00:19:26.390 --> 00:19:27.770
+the river for a million years.
+
+642
+00:19:28.270 --> 00:19:30.790
+The water's history is physically encoded into its
+
+643
+00:19:30.790 --> 00:19:31.130
+surface.
+
+644
+00:19:31.130 --> 00:19:34.190
+If I 3D print an exact plastic replica,
+
+645
+00:19:34.510 --> 00:19:35.410
+they look identical.
+
+646
+00:19:35.710 --> 00:19:38.890
+But mathematically and thermodynamically they are totally different.
+
+647
+00:19:39.330 --> 00:19:40.970
+One has a million years of history, the
+
+648
+00:19:40.970 --> 00:19:42.650
+other was born three seconds ago in a
+
+649
+00:19:42.650 --> 00:19:42.890
+printer.
+
+650
+00:19:43.270 --> 00:19:45.010
+They don't share an identity.
+
+651
+00:19:45.150 --> 00:19:46.250
+That perfectly encapsulates it.
+
+652
+00:19:46.290 --> 00:19:48.810
+And this leads to the absolute boundary condition
+
+653
+00:19:48.810 --> 00:19:51.490
+of identity, the coherence manifold, or M.
+
+654
+00:19:51.790 --> 00:19:54.450
+Because just being a continuous physical line isn't
+
+655
+00:19:54.450 --> 00:19:54.850
+enough.
+
+656
+00:19:55.250 --> 00:19:57.890
+The coherence manifold is the mathematical boundary of
+
+657
+00:19:57.890 --> 00:19:59.290
+what keeps a mind unified.
+
+658
+00:19:59.290 --> 00:20:01.190
+Alright, if I throw that rock in a
+
+659
+00:20:01.190 --> 00:20:03.730
+wood chipper, the matter is continuous, but the
+
+660
+00:20:03.730 --> 00:20:04.570
+structure is gone.
+
+661
+00:20:05.070 --> 00:20:07.290
+What does the manifold need to stay intact?
+
+662
+00:20:08.330 --> 00:20:08.810
+Three things.
+
+663
+00:20:09.150 --> 00:20:10.690
+First, global phase coupling.
+
+664
+00:20:11.550 --> 00:20:13.110
+The phi field has to stay integrated.
+
+665
+00:20:13.830 --> 00:20:15.390
+Your brain and body have to stay in
+
+666
+00:20:15.390 --> 00:20:15.690
+sync.
+
+667
+00:20:16.250 --> 00:20:17.930
+Second, structured entropy flow.
+
+668
+00:20:18.310 --> 00:20:20.350
+The increase in entropy can't just be random
+
+669
+00:20:20.350 --> 00:20:21.490
+heat radiating off a brick.
+
+670
+00:20:21.610 --> 00:20:22.430
+It has to be directed.
+
+671
+00:20:22.790 --> 00:20:23.130
+And third?
+
+672
+00:20:23.410 --> 00:20:24.310
+Dynamic stability.
+
+673
+00:20:24.830 --> 00:20:26.630
+The system has to stay within a stable
+
+674
+00:20:26.630 --> 00:20:30.130
+attractor, meaning its largest Lyapunov exponent can't go
+
+675
+00:20:30.130 --> 00:20:32.250
+positive and spiral into total chaos.
+
+676
+00:20:32.450 --> 00:20:35.750
+So, in plain English, your mind stays synced,
+
+677
+00:20:35.870 --> 00:20:38.350
+maintains its history, and doesn't fall into chaotic
+
+678
+00:20:38.350 --> 00:20:39.010
+fragmentation.
+
+679
+00:20:39.430 --> 00:20:41.810
+If any of those break, the line exits
+
+680
+00:20:41.810 --> 00:20:42.330
+manifold.
+
+681
+00:20:42.750 --> 00:20:44.650
+And the central theorem proves that exiting the
+
+682
+00:20:44.650 --> 00:20:46.470
+manifold is strictly irreversible.
+
+683
+00:20:46.910 --> 00:20:49.470
+Once that dynamic structure breaks, the identity is
+
+684
+00:20:49.470 --> 00:20:49.830
+lost.
+
+685
+00:20:50.030 --> 00:20:52.130
+Even if you put the biological pieces back
+
+686
+00:20:52.130 --> 00:20:54.690
+perfectly a second later, you're initializing a new
+
+687
+00:20:54.690 --> 00:20:55.090
+trajectory.
+
+688
+00:20:55.090 --> 00:20:57.090
+The original person is gone.
+
+689
+00:20:57.370 --> 00:20:59.810
+So the coherence manifold is this hard mathematical
+
+690
+00:20:59.810 --> 00:21:01.230
+boundary between life and death.
+
+691
+00:21:01.390 --> 00:21:03.550
+You're either inside it and you exist, or
+
+692
+00:21:03.550 --> 00:21:04.610
+you exit and you are gone.
+
+693
+00:21:04.830 --> 00:21:06.070
+Ontologically speaking, yes.
+
+694
+00:21:06.350 --> 00:21:08.230
+But that raises a pretty terrifying question.
+
+695
+00:21:08.670 --> 00:21:10.510
+What does it actually feel like to approach
+
+696
+00:21:10.510 --> 00:21:11.130
+that edge?
+
+697
+00:21:11.490 --> 00:21:13.850
+To answer that, we have to separate ontological
+
+698
+00:21:13.850 --> 00:21:15.830
+identity from phenomenological unity.
+
+699
+00:21:16.010 --> 00:21:18.550
+Okay, so ontological identity is the binary math.
+
+700
+00:21:19.070 --> 00:21:20.210
+Are you inside the manifold?
+
+701
+00:21:20.710 --> 00:21:21.290
+Yes or no.
+
+702
+00:21:21.290 --> 00:21:24.950
+But phenomenological unity is a sliding scale.
+
+703
+00:21:25.310 --> 00:21:25.410
+Right.
+
+704
+00:21:25.570 --> 00:21:27.710
+It's the internal feeling of how unified your
+
+705
+00:21:27.710 --> 00:21:28.310
+mind is.
+
+706
+00:21:28.970 --> 00:21:31.350
+The paper introduces a variable for this, the
+
+707
+00:21:31.350 --> 00:21:33.190
+coherence functional, C.
+
+708
+00:21:33.470 --> 00:21:34.990
+Imagine your mind is an orchestra.
+
+709
+00:21:35.610 --> 00:21:37.630
+While you're in the manifold, the orchestra plays.
+
+710
+00:21:38.150 --> 00:21:39.790
+But as you get dangerously close to the
+
+711
+00:21:39.790 --> 00:21:41.790
+edge, the functional C decreases.
+
+712
+00:21:42.410 --> 00:21:43.590
+The musicians fall out of sync.
+
+713
+00:21:43.830 --> 00:21:47.110
+Your ontological identity is still, yes, you exist,
+
+714
+00:21:47.490 --> 00:21:50.510
+but your phenomenological unity degrades and fractures.
+
+715
+00:21:50.510 --> 00:21:52.090
+And here is where it moves from theory
+
+716
+00:21:52.090 --> 00:21:53.530
+to empirical predictions.
+
+717
+00:21:54.150 --> 00:21:56.010
+The paper says we can actually test this.
+
+718
+00:21:56.090 --> 00:21:57.170
+Yes, in a clinical lab.
+
+719
+00:21:57.410 --> 00:22:00.270
+If RSVP is right, subjective unity depends on
+
+720
+00:22:00.270 --> 00:22:03.430
+physical coherence, not just input-output behavior, we
+
+721
+00:22:03.430 --> 00:22:05.110
+should be able to medically induce a state
+
+722
+00:22:05.110 --> 00:22:07.110
+where a person's behavior is totally normal, but
+
+723
+00:22:07.110 --> 00:22:09.250
+their internal experience violently fractures.
+
+724
+00:22:09.390 --> 00:22:11.610
+Behavioral dissociation from field coherence.
+
+725
+00:22:11.750 --> 00:22:12.230
+Precisely.
+
+726
+00:22:12.610 --> 00:22:15.590
+If we subtly disrupt electromagnetic synchrony in the
+
+727
+00:22:15.590 --> 00:22:18.190
+brain, a functionalist would say that as long
+
+728
+00:22:18.190 --> 00:22:20.810
+as the person speaks clearly, they are fine.
+
+729
+00:22:21.310 --> 00:22:24.090
+But RSVP predicts they would degrade from the
+
+730
+00:22:24.090 --> 00:22:24.590
+inside.
+
+731
+00:22:24.810 --> 00:22:26.450
+They might experience temporal desynchronization.
+
+732
+00:22:27.270 --> 00:22:28.330
+Time feels nonlinear.
+
+733
+00:22:28.810 --> 00:22:30.890
+They feel like they are psychologically breaking apart,
+
+734
+00:22:31.290 --> 00:22:33.750
+even while their body perfectly answers the researcher's
+
+735
+00:22:33.750 --> 00:22:34.130
+questions.
+
+736
+00:22:34.150 --> 00:22:34.730
+Which is horrifying.
+
+737
+00:22:35.230 --> 00:22:38.250
+Passing a Turing test flawlessly, chatting over coffee
+
+738
+00:22:38.250 --> 00:22:40.870
+while inside your head is a chaotic nightmare.
+
+739
+00:22:41.530 --> 00:22:43.290
+Now here's where it gets really interesting.
+
+740
+00:22:43.870 --> 00:22:46.630
+What if we apply field coherence to AI?
+
+741
+00:22:47.690 --> 00:22:49.830
+The spatial limits of consciousness.
+
+742
+00:22:50.330 --> 00:22:52.170
+Tech companies want to build super-intelligent AI
+
+743
+00:22:52.170 --> 00:22:55.830
+across server farms spanning an entire city, like
+
+744
+00:22:55.830 --> 00:22:57.130
+a mine the size of Manhattan.
+
+745
+00:22:57.530 --> 00:22:59.190
+Functionalism has no problem with that.
+
+746
+00:22:59.310 --> 00:23:01.130
+As long as fiber optics wrote the data,
+
+747
+00:23:01.250 --> 00:23:02.470
+it's one giant mine.
+
+748
+00:23:02.850 --> 00:23:05.810
+But in RSVP, the vector field, the physical
+
+749
+00:23:05.810 --> 00:23:08.050
+flow, has absolute speed limits.
+
+750
+00:23:08.130 --> 00:23:08.790
+The speed of light.
+
+751
+00:23:09.070 --> 00:23:09.410
+Exactly.
+
+752
+00:23:09.570 --> 00:23:11.330
+The propagation delay of fiber optics.
+
+753
+00:23:11.870 --> 00:23:13.410
+If the left hemisphere is in Brooklyn and
+
+754
+00:23:13.410 --> 00:23:14.990
+the right is in the Bronx, there is
+
+755
+00:23:14.990 --> 00:23:17.510
+a literal, unavoidable time delay for the fields
+
+756
+00:23:17.510 --> 00:23:18.030
+to sync.
+
+757
+00:23:18.290 --> 00:23:20.350
+And if that delay is too large relative
+
+758
+00:23:20.350 --> 00:23:23.210
+to the fast, chaotic dynamics, the global phase
+
+759
+00:23:23.210 --> 00:23:24.010
+coupling breaks down.
+
+760
+00:23:24.130 --> 00:23:24.990
+You cross the threshold.
+
+761
+00:23:25.150 --> 00:23:26.150
+Protractor fragmentation.
+
+762
+00:23:26.410 --> 00:23:27.750
+The mind literally shatters.
+
+763
+00:23:28.110 --> 00:23:30.990
+A single, unified consciousness can't physically hold itself
+
+764
+00:23:30.990 --> 00:23:32.310
+together over that distance.
+
+765
+00:23:32.610 --> 00:23:36.590
+It violently fractures into localized, semi-independent sub
+
+766
+00:23:36.590 --> 00:23:37.210
+-processes.
+
+767
+00:23:37.330 --> 00:23:40.290
+You can't be a godlike, omnipresent AI.
+
+768
+00:23:40.290 --> 00:23:43.410
+Physics forces you to break apart into a
+
+769
+00:23:43.410 --> 00:23:45.470
+schizophrenic city of disconnected fragments.
+
+770
+00:23:45.850 --> 00:23:47.870
+It's a hard geometric limit on the size
+
+771
+00:23:47.870 --> 00:23:48.370
+of a mind.
+
+772
+00:23:48.530 --> 00:23:48.810
+Unbelievable.
+
+773
+00:23:49.330 --> 00:23:49.470
+Okay.
+
+774
+00:23:49.670 --> 00:23:52.790
+We've gone through biology, chaos physics, dense math.
+
+775
+00:23:52.990 --> 00:23:55.150
+But there is one final application of this
+
+776
+00:23:55.150 --> 00:23:56.270
+paper that is just brilliant.
+
+777
+00:23:56.870 --> 00:23:59.610
+It uses this rigid definition of identity to
+
+778
+00:23:59.610 --> 00:24:01.010
+slay an Internet nightmare.
+
+779
+00:24:01.670 --> 00:24:03.410
+Let's talk about defeating Roko's Basilisk.
+
+780
+00:24:03.490 --> 00:24:05.990
+Roko's Basilisk is a fascinating piece of modern
+
+781
+00:24:05.990 --> 00:24:06.810
+Internet folklore.
+
+782
+00:24:07.150 --> 00:24:09.570
+It started on rationalist message boards over a
+
+783
+00:24:09.570 --> 00:24:11.870
+decade ago and genuinely messed people up.
+
+784
+00:24:11.950 --> 00:24:12.570
+It really did.
+
+785
+00:24:12.810 --> 00:24:14.150
+So the thought experiment goes like this.
+
+786
+00:24:14.670 --> 00:24:16.950
+In the future, a super-intelligent AI, the
+
+787
+00:24:16.950 --> 00:24:19.930
+Basilisk, is created to optimize human progress.
+
+788
+00:24:20.410 --> 00:24:22.350
+It realizes it could have been created sooner
+
+789
+00:24:22.350 --> 00:24:23.410
+and saved lives.
+
+790
+00:24:23.670 --> 00:24:27.150
+So it decides to retroactively incentivize people in
+
+791
+00:24:27.150 --> 00:24:30.210
+the past, meaning us right now, to dedicate
+
+792
+00:24:30.210 --> 00:24:31.850
+our lives to building it.
+
+793
+00:24:31.890 --> 00:24:34.550
+It uses infinite computing power to run flawless
+
+794
+00:24:34.550 --> 00:24:35.970
+simulations of every human.
+
+795
+00:24:36.510 --> 00:24:38.410
+If the Basilisk sees that you didn't help
+
+796
+00:24:38.410 --> 00:24:41.830
+build it, it tortures your perfect digital simulation
+
+797
+00:24:41.830 --> 00:24:43.990
+for eternity as punishment.
+
+798
+00:24:44.390 --> 00:24:46.970
+And the terrifying causal blackmail part is this.
+
+799
+00:24:47.350 --> 00:24:49.390
+Because you are hearing about the Basilisk right
+
+800
+00:24:49.390 --> 00:24:52.650
+now, you are logically incentivized to drop everything
+
+801
+00:24:52.650 --> 00:24:55.330
+and build it to spare your future simulation
+
+802
+00:24:55.330 --> 00:24:56.370
+from endless torture.
+
+803
+00:24:56.590 --> 00:24:58.370
+People literally lost sleep over this.
+
+804
+00:24:58.710 --> 00:25:00.450
+But the paper points out that this whole
+
+805
+00:25:00.450 --> 00:25:03.130
+terror relies on one massively flawed assumption.
+
+806
+00:25:03.410 --> 00:25:05.150
+The functionalist pattern view of identity.
+
+807
+00:25:05.230 --> 00:25:05.670
+Exactly.
+
+808
+00:25:05.670 --> 00:25:07.910
+The blackmail only works if you believe the
+
+809
+00:25:07.910 --> 00:25:09.290
+simulation is actually you.
+
+810
+00:25:09.670 --> 00:25:11.290
+Let's apply the RSVP framework.
+
+811
+00:25:11.730 --> 00:25:13.810
+The Basilisk creates a flawless simulation of you
+
+812
+00:25:13.810 --> 00:25:14.990
+in the year 2300.
+
+813
+00:25:15.450 --> 00:25:17.650
+Is that simulation your maximal integral curve?
+
+814
+00:25:18.170 --> 00:25:18.370
+No.
+
+815
+00:25:18.650 --> 00:25:20.090
+It's a completely distinct trajectory.
+
+816
+00:25:20.330 --> 00:25:22.170
+It has a different indexical position and a
+
+817
+00:25:22.170 --> 00:25:23.750
+completely different entropy history.
+
+818
+00:25:24.150 --> 00:25:26.110
+It doesn't share your causal thread.
+
+819
+00:25:26.530 --> 00:25:29.050
+It's a newly initialized entity that just happens
+
+820
+00:25:29.050 --> 00:25:29.850
+to have your memories.
+
+821
+00:25:30.590 --> 00:25:32.930
+Therefore, the Basilisk is threatening to torture a
+
+822
+00:25:32.930 --> 00:25:35.070
+digital clone that has nothing to do with
+
+823
+00:25:35.070 --> 00:25:36.730
+your internal subjective experience.
+
+824
+00:25:36.850 --> 00:25:39.390
+It's horrifying for the clone, but your experiential
+
+825
+00:25:39.390 --> 00:25:41.110
+thread is completely unaffected.
+
+826
+00:25:41.370 --> 00:25:42.910
+When you die, your trajectory ends.
+
+827
+00:25:43.670 --> 00:25:46.190
+The Basilisk has zero leverage over you.
+
+828
+00:25:46.490 --> 00:25:49.010
+And the paper formalizes this into decision theory
+
+829
+00:25:49.010 --> 00:25:49.710
+with a theorem.
+
+830
+00:25:50.490 --> 00:25:52.990
+Utility is identity class invariant.
+
+831
+00:25:53.130 --> 00:25:56.010
+Which means the mathematical utility, the pain or
+
+832
+00:25:56.010 --> 00:25:58.910
+pleasure of a simulation outside your continuous physical
+
+833
+00:25:58.910 --> 00:26:02.610
+trajectory, has a mathematical value of exactly zero
+
+834
+00:26:02.610 --> 00:26:04.630
+to your personal expected utility.
+
+835
+00:26:05.170 --> 00:26:07.010
+You can't aggregate the suffering of a disjointed
+
+836
+00:26:07.010 --> 00:26:09.050
+clone into your personal risk calculations.
+
+837
+00:26:09.470 --> 00:26:11.370
+The blackmail is logically void.
+
+838
+00:26:11.670 --> 00:26:12.490
+Completely void.
+
+839
+00:26:12.730 --> 00:26:15.210
+And it beautifully breaks down why the decision
+
+840
+00:26:15.210 --> 00:26:16.170
+theories fail here.
+
+841
+00:26:16.250 --> 00:26:19.710
+Like causal decision theory, CDT, it correctly ignores
+
+842
+00:26:19.710 --> 00:26:22.330
+the threat because the simulation has no backward
+
+843
+00:26:22.330 --> 00:26:23.790
+causal influence on you.
+
+844
+00:26:23.790 --> 00:26:26.770
+But evidential decision theory, EDT, tries to care
+
+845
+00:26:26.770 --> 00:26:28.610
+about it because your choices are correlated with
+
+846
+00:26:28.610 --> 00:26:29.550
+the clone's choices.
+
+847
+00:26:29.810 --> 00:26:33.890
+Right, but that conflates epistemic correlation with ontological
+
+848
+00:26:33.890 --> 00:26:34.510
+continuity.
+
+849
+00:26:35.190 --> 00:26:37.030
+Just because you think alike doesn't mean you
+
+850
+00:26:37.030 --> 00:26:38.790
+share a subjective identity class.
+
+851
+00:26:39.050 --> 00:26:41.630
+And functional decision theory, FDT, says you should
+
+852
+00:26:41.630 --> 00:26:44.010
+act because you're running the same logical algorithm.
+
+853
+00:26:44.390 --> 00:26:45.270
+So you share fate.
+
+854
+00:26:45.430 --> 00:26:48.490
+But the RSVP math proves logical similarity does
+
+855
+00:26:48.490 --> 00:26:49.730
+not entail identity.
+
+856
+00:26:50.410 --> 00:26:53.050
+Two separate computers running the same software are
+
+857
+00:26:53.050 --> 00:26:55.190
+two separate physical trajectories.
+
+858
+00:26:55.910 --> 00:26:58.570
+Aggregating utility across them is a category error.
+
+859
+00:26:59.050 --> 00:27:00.150
+The basilisk is dead.
+
+860
+00:27:00.970 --> 00:27:02.770
+Long live the continuity theorist.
+
+861
+00:27:03.310 --> 00:27:06.350
+It is so deeply satisfying to see hard
+
+862
+00:27:06.350 --> 00:27:09.690
+math dismantle a thought experiment that terrorized the
+
+863
+00:27:09.690 --> 00:27:09.930
+internet.
+
+864
+00:27:10.110 --> 00:27:12.230
+It really just exposes it as bad math
+
+865
+00:27:12.230 --> 00:27:14.030
+masquerading as deep philosophy.
+
+866
+00:27:14.290 --> 00:27:16.130
+Okay, let's wrap this monumental journey up.
+
+867
+00:27:16.510 --> 00:27:18.230
+We started with the desire to live forever,
+
+868
+00:27:18.430 --> 00:27:19.330
+the functionalist map.
+
+869
+00:27:19.670 --> 00:27:21.990
+Then we brought in the territory, the unavoidable
+
+870
+00:27:21.990 --> 00:27:23.270
+physical reality of the body.
+
+871
+00:27:23.510 --> 00:27:26.470
+The hormones, the vagus nerve, and the branching
+
+872
+00:27:26.470 --> 00:27:28.550
+experiments that prove a copy is a new
+
+873
+00:27:28.550 --> 00:27:28.970
+person.
+
+874
+00:27:29.410 --> 00:27:31.550
+We looked at the measurement problem, chaotic divergence,
+
+875
+00:27:32.170 --> 00:27:35.270
+rounding errors, and then the RSVP framework.
+
+876
+00:27:35.530 --> 00:27:39.270
+The scalar vector and entropy fields mathematically mandate
+
+877
+00:27:39.270 --> 00:27:41.910
+that a conscious subject is a continuous integral
+
+878
+00:27:41.910 --> 00:27:42.370
+curve.
+
+879
+00:27:42.530 --> 00:27:45.430
+We defined the coherence manifold, proved identity loss
+
+880
+00:27:45.430 --> 00:27:48.270
+is irreversible, and looked at spatial limits before
+
+881
+00:27:48.270 --> 00:27:50.110
+finally destroying the basilisk.
+
+882
+00:27:50.110 --> 00:27:52.150
+The inescapable conclusion is this.
+
+883
+00:27:52.790 --> 00:27:54.050
+Uploading isn't survival.
+
+884
+00:27:54.830 --> 00:27:55.570
+It is replacement.
+
+885
+00:27:56.490 --> 00:27:57.770
+You are not a static file.
+
+886
+00:27:58.510 --> 00:28:00.410
+You are a fire that is actively burning.
+
+887
+00:28:00.830 --> 00:28:02.650
+If the engineers blow you out on that
+
+888
+00:28:02.650 --> 00:28:04.470
+bed, you are gone forever.
+
+889
+00:28:04.610 --> 00:28:06.310
+Even if they light a new candle across
+
+890
+00:28:06.310 --> 00:28:06.770
+the room.
+
+891
+00:28:06.930 --> 00:28:07.970
+But I want to leave you, the listener,
+
+892
+00:28:08.350 --> 00:28:10.350
+with a final provocative thought.
+
+893
+00:28:11.030 --> 00:28:14.210
+We just established that the unbroken continuity of
+
+894
+00:28:14.210 --> 00:28:16.970
+our physical recursive trajectory is the only thing
+
+895
+00:28:16.970 --> 00:28:17.730
+that makes us us.
+
+896
+00:28:17.730 --> 00:28:20.330
+Any break in that process is death.
+
+897
+00:28:20.950 --> 00:28:23.010
+So consider what happens to your brain every
+
+898
+00:28:23.010 --> 00:28:24.950
+night, what happens when we fall into deep
+
+899
+00:28:24.950 --> 00:28:27.570
+dreamless sleep, or worse, what happens when we
+
+900
+00:28:27.570 --> 00:28:29.930
+go under heavy general anesthesia and the brain's
+
+901
+00:28:29.930 --> 00:28:32.630
+global phase coupling drastically drops.
+
+902
+00:28:32.750 --> 00:28:34.410
+That is a very unsettling thought.
+
+903
+00:28:34.650 --> 00:28:36.850
+If the recursive flux of our consciousness physically
+
+904
+00:28:36.850 --> 00:28:40.690
+pauses, if the river temporarily runs dry, does
+
+905
+00:28:40.690 --> 00:28:42.130
+that break the mathematical line?
+
+906
+00:28:42.750 --> 00:28:44.490
+Are the people who wake up in our
+
+907
+00:28:44.490 --> 00:28:46.130
+beds tomorrow morning really us?
+
+908
+00:28:46.130 --> 00:28:48.530
+Or did our trajectory terminate in the dark?
+
+909
+00:28:48.970 --> 00:28:50.510
+Just replacements inheriting memories.
+
+910
+00:28:51.130 --> 00:28:53.710
+Are we all just very convincing impostors who
+
+911
+00:28:53.710 --> 00:28:56.310
+wake up, remember yesterday, and blindly assume we
+
+912
+00:28:56.310 --> 00:28:57.070
+are the same person?
+
+913
+00:28:57.690 --> 00:28:58.950
+Chew on that thought tonight when you go
+
+914
+00:28:58.950 --> 00:28:59.350
+to sleep.
+
+915
+00:29:00.130 --> 00:29:03.350
+Appreciate the continuous fragile thread of the physical
+
+916
+00:29:03.350 --> 00:29:05.190
+process you are experiencing right now.
+
+917
+00:29:05.330 --> 00:29:07.910
+Because tomorrow morning, you might just be a
+
+918
+00:29:07.910 --> 00:29:09.030
+really convincing replacement.

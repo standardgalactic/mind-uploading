@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Null-A: Continuity Experiment</title>
+
+<style>
+
+body{
+margin:0;
+background:#000;
+color:#7cff7c;
+font-family:monospace;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+h2{
+letter-spacing:1px;
+}
+
+/* ===== scope ===== */
+
+.scope-wrap{
+position:relative;
+width:360px;
+height:360px;
+margin-bottom:20px;
+}
+
+.scope-wrap::before{
+content:"";
+position:absolute;
+inset:0;
+border-radius:50%;
+background:
+radial-gradient(circle at 50% 50%, #002200 60%, #000 100%);
+box-shadow:
+0 0 0 4px #001a00,
+0 0 30px #00ff0030,
+inset 0 0 50px #00ff0020;
+}
+
+canvas{
+position:absolute;
+inset:20px;
+width:320px;
+height:320px;
+border-radius:50%;
+background:#000;
+}
+
+/* ===== controls ===== */
+
+.controls{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+margin-bottom:12px;
+}
+
+button, select{
+background:#001400;
+border:1px solid #00ff00;
+color:#7cff7c;
+padding:8px 14px;
+cursor:pointer;
+}
+
+.mode{
+border:1px solid #00ff00;
+padding:6px 12px;
+}
+
+.captions{
+max-width:720px;
+min-height:2.4em;
+border:1px solid #00ff0030;
+background:#001000;
+padding:10px;
+margin-top:10px;
+}
+
+.note{
+max-width:720px;
+font-size:0.8em;
+opacity:0.7;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Why Your Digital Clone Is Not You</h2>
+
+<div class="scope-wrap">
+<canvas id="scope"></canvas>
+</div>
+
+<div class="controls">
+
+<button id="toggle">Play</button>
+
+<select id="mode">
+<option value="continuity">Continuity Mode</option>
+<option value="copy">Copy Mode</option>
+</select>
+
+<button id="branch">Branch Event</button>
+
+</div>
+
+<div id="captions" class="captions"></div>
+
+<div class="note">
+Continuity preserves trajectory. Copying destroys it.
+Tap "Branch Event" to test identity rupture.
+</div>
+
+<audio id="audio">
+<source src="Why-your-digital-clone-is-not-you.mp3" type="audio/mpeg">
+<track kind="captions" src="Why-your-digital-clone-is-not-you.vtt" default>
+</audio>
+
+<script>
+
+/* ===== elements ===== */
+
+const audio = document.getElementById("audio")
+const captions = document.getElementById("captions")
+const toggle = document.getElementById("toggle")
+const modeSelect = document.getElementById("mode")
+const branchBtn = document.getElementById("branch")
+
+/* ===== captions ===== */
+
+audio.addEventListener("loadedmetadata", ()=>{
+const t = audio.textTracks[0]
+if(!t) return
+t.mode = "hidden"
+t.oncuechange = ()=>{
+const cue = t.activeCues[0]
+captions.textContent = cue ? cue.text : ""
+}
+})
+
+/* ===== audio ===== */
+
+let ctx, analyser, buffer
+
+function initAudio(){
+
+if(ctx) return
+
+ctx = new (window.AudioContext||window.webkitAudioContext)()
+analyser = ctx.createAnalyser()
+analyser.fftSize = 1024
+
+const src = ctx.createMediaElementSource(audio)
+src.connect(analyser)
+analyser.connect(ctx.destination)
+
+buffer = new Uint8Array(analyser.fftSize)
+
+}
+
+toggle.onclick = ()=>{
+initAudio()
+if(audio.paused){
+ctx.resume().then(()=>audio.play())
+toggle.textContent="Pause"
+}else{
+audio.pause()
+toggle.textContent="Play"
+}
+}
+
+/* ===== canvas ===== */
+
+const canvas = document.getElementById("scope")
+const c = canvas.getContext("2d")
+
+const dpr = window.devicePixelRatio||1
+canvas.width = 320*dpr
+canvas.height = 320*dpr
+c.setTransform(dpr,0,0,dpr,0,0)
+
+/* ===== identity model ===== */
+
+let trajectory = []
+let branchFlash = 0
+
+branchBtn.onclick = ()=>{
+trajectory = []  // break continuity
+branchFlash = 1
+}
+
+/* ===== draw ===== */
+
+let phase = 0
+
+function draw(){
+
+if(analyser){
+
+analyser.getByteTimeDomainData(buffer)
+
+c.fillStyle="rgba(0,0,0,0.2)"
+c.fillRect(0,0,320,320)
+
+c.beginPath()
+
+for(let i=0;i<buffer.length;i++){
+
+let t=i/buffer.length*2*Math.PI
+let a=(buffer[i]-128)/128
+
+let x=Math.sin(3*t+phase)*a*120
+let y=Math.sin(4*t)*a*120
+
+let px=160+x
+let py=160+y
+
+if(i===0) c.moveTo(px,py)
+else c.lineTo(px,py)
+
+/* store trajectory only if continuity */
+if(modeSelect.value==="continuity"){
+trajectory.push([px,py])
+if(trajectory.length>400) trajectory.shift()
+}
+
+}
+
+c.strokeStyle="#00ff88"
+c.stroke()
+c.closePath()
+
+/* draw memory trace */
+
+if(modeSelect.value==="continuity"){
+c.strokeStyle="rgba(0,255,100,0.2)"
+c.beginPath()
+for(let i=0;i<trajectory.length;i++){
+let [x,y]=trajectory[i]
+if(i===0) c.moveTo(x,y)
+else c.lineTo(x,y)
+}
+c.stroke()
+}
+
+/* copy mode = no persistence */
+if(modeSelect.value==="copy"){
+trajectory=[]
+}
+
+/* branch flash */
+
+if(branchFlash>0){
+c.fillStyle="rgba(255,0,0,0.2)"
+c.fillRect(0,0,320,320)
+branchFlash*=0.9
+}
+
+phase+=0.01
+
+}
+
+requestAnimationFrame(draw)
+
+}
+
+draw()
+
+</script>
+
+</body>
+</html>
